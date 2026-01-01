@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project X - Premier League & La Liga</title>
+    <meta name="description" content="Project X - Explore Premier League and La Liga teams, fixtures, and statistics">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Site Header with Dynamic Navigation -->
+    <header class="site-header">
+        <div class="site-logo">Project X</div>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#" class="nav-link" id="nav-teams">All EPL Teams</a>
+            <a href="#" class="nav-link" id="nav-fixtures">EPL Fixtures</a>
+            <a href="#" class="nav-link" id="nav-rankings">EPL Rankings</a>
+        </nav>
+    </header>
+
+    <!-- PREMIER LEAGUE SECTION -->
+    <section class="league-section" id="premier-league" data-league="EPL">
+        <div class="league-container">
+
+            <!-- Left Side - EPL Info -->
+            <div class="league-info">
+                <div class="league-card">
+                    <div class="league-logo-container">
+                        <img src="{{ url_for('static', filename='Premier_League_Logo 512 X 512.jpg') }}"
+                            alt="Premier League Logo" class="league-main-logo">
+                        <div>
+                            <h1 class="league-title">Premier League</h1>
+                            <p class="league-subtitle">England</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">Teams</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">380</div>
+                            <div class="stat-label">Matches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1992</div>
+                            <div class="stat-label">Founded</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="league-description">
+                    <p class="description-text">
+                        The Premier League is the top tier of English football. Founded in 1992, it has become
+                        the most-watched sports league in the world, featuring 20 elite clubs competing for
+                        glory. Known for its competitive nature, world-class talent, and passionate fanbase.
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="btn" id="epl-teams-btn">
+                            <span class="btn-icon">⚽</span>
+                            <span>Teams</span>
+                        </button>
+                        <button class="btn" id="epl-games-btn">
+                            <span class="btn-icon">📅</span>
+                            <span>Games</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - EPL Team Grid (PS5 Style) -->
+            <div class="teams-display">
+                <div class="teams-grid" id="epl-teams-grid">
+                    <div class="team-logo-card" data-team="Arsenal">
+                        <img src="{{ url_for('static', filename='teams_logos/Arsenal.png') }}" alt="Arsenal"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Liverpool">
+                        <img src="{{ url_for('static', filename='teams_logos/Liverpool.png') }}" alt="Liverpool"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Manchester City">
+                        <img src="{{ url_for('static', filename='teams_logos/Manchester City.png') }}"
+                            alt="Manchester City" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Chelsea">
+                        <img src="{{ url_for('static', filename='teams_logos/Chelsea.png') }}" alt="Chelsea"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Manchester United">
+                        <img src="{{ url_for('static', filename='teams_logos/Manchester United.png') }}"
+                            alt="Manchester United" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Tottenham">
+                        <img src="{{ url_for('static', filename='teams_logos/Tottenham.png') }}" alt="Tottenham"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Aston Villa">
+                        <img src="{{ url_for('static', filename='teams_logos/Aston Villa.png') }}" alt="Aston Villa"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Newcastle United">
+                        <img src="{{ url_for('static', filename='teams_logos/Newcastle United.png') }}"
+                            alt="Newcastle United" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Brighton">
+                        <img src="{{ url_for('static', filename='teams_logos/Brighton.png') }}" alt="Brighton"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="West Ham">
+                        <img src="{{ url_for('static', filename='teams_logos/West Ham.png') }}" alt="West Ham"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Everton">
+                        <img src="{{ url_for('static', filename='teams_logos/Everton.png') }}" alt="Everton"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Fulham">
+                        <img src="{{ url_for('static', filename='teams_logos/Fulham.png') }}" alt="Fulham"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Crystal Palace">
+                        <img src="{{ url_for('static', filename='teams_logos/Crystal Palace.png') }}"
+                            alt="Crystal Palace" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Brentford">
+                        <img src="{{ url_for('static', filename='teams_logos/Brentford.png') }}" alt="Brentford"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Bournemouth">
+                        <img src="{{ url_for('static', filename='teams_logos/Bournemouth.png') }}" alt="Bournemouth"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Wolves">
+                        <img src="{{ url_for('static', filename='teams_logos/Wolves.png') }}" alt="Wolves"
+                            class="team-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- LA LIGA SECTION -->
+    <section class="league-section" id="la-liga" data-league="La Liga">
+        <div class="league-container">
+
+            <!-- Left Side - La Liga Info -->
+            <div class="league-info">
+                <div class="league-card">
+                    <div class="league-logo-container">
+                        <img src="{{ url_for('static', filename='LaLiga_Logo 736 X 736.jpg') }}" alt="La Liga Logo"
+                            class="league-main-logo">
+                        <div>
+                            <h1 class="league-title">La Liga</h1>
+                            <p class="league-subtitle">Spain</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <div class="stat-value">20</div>
+                            <div class="stat-label">Teams</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">380</div>
+                            <div class="stat-label">Matches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1929</div>
+                            <div class="stat-label">Founded</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="league-description">
+                    <p class="description-text">
+                        La Liga is Spain's premier football division and one of the most prestigious leagues globally.
+                        Established in 1929, it showcases the beautiful game with technical excellence and tactical
+                        brilliance. Home to legendary clubs like Real Madrid and Barcelona.
+                    </p>
+
+                    <div class="action-buttons">
+                        <button class="btn" id="laliga-teams-btn">
+                            <span class="btn-icon">⚽</span>
+                            <span>Teams</span>
+                        </button>
+                        <button class="btn" id="laliga-games-btn">
+                            <span class="btn-icon">📅</span>
+                            <span>Games</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - La Liga Team Grid (PS5 Style) -->
+            <div class="teams-display">
+                <div class="teams-grid" id="laliga-teams-grid">
+                    <div class="team-logo-card" data-team="Barcelona">
+                        <img src="{{ url_for('static', filename='teams_logos/Barcelona.png') }}" alt="Barcelona"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Real Madrid">
+                        <img src="{{ url_for('static', filename='teams_logos/Real Madrid.png') }}" alt="Real Madrid"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Atlético Madrid">
+                        <img src="{{ url_for('static', filename='teams_logos/Atlético Madrid.png') }}"
+                            alt="Atlético Madrid" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Sevilla">
+                        <img src="{{ url_for('static', filename='teams_logos/Sevilla.png') }}" alt="Sevilla"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Valencia">
+                        <img src="{{ url_for('static', filename='teams_logos/Valencia.png') }}" alt="Valencia"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Villarreal">
+                        <img src="{{ url_for('static', filename='teams_logos/Villarreal.png') }}" alt="Villarreal"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Athletic Club">
+                        <img src="{{ url_for('static', filename='teams_logos/Athletic Club.png') }}" alt="Athletic Club"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Real Sociedad">
+                        <img src="{{ url_for('static', filename='teams_logos/Real Sociedad.png') }}" alt="Real Sociedad"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Betis">
+                        <img src="{{ url_for('static', filename='teams_logos/Betis.png') }}" alt="Betis"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Celta Vigo">
+                        <img src="{{ url_for('static', filename='teams_logos/Celta Vigo.png') }}" alt="Celta Vigo"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Getafe">
+                        <img src="{{ url_for('static', filename='teams_logos/Getafe.png') }}" alt="Getafe"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Girona">
+                        <img src="{{ url_for('static', filename='teams_logos/Girona.png') }}" alt="Girona"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Mallorca">
+                        <img src="{{ url_for('static', filename='teams_logos/Mallorca.png') }}" alt="Mallorca"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Osasuna">
+                        <img src="{{ url_for('static', filename='teams_logos/Osasuna.png') }}" alt="Osasuna"
+                            class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Rayo Vallecano">
+                        <img src="{{ url_for('static', filename='teams_logos/Rayo Vallecano.png') }}"
+                            alt="Rayo Vallecano" class="team-logo">
+                    </div>
+                    <div class="team-logo-card" data-team="Alavés">
+                        <img src="{{ url_for('static', filename='teams_logos/Alavés.png') }}" alt="Alavés"
+                            class="team-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <a href="tel:+254790229980">+254 790 229 980</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <a href="mailto:kangethedennis34@gmail.com">kangethedennis34@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <a href="https://www.linkedin.com/in/denis-kiarie-6608592b3" target="_blank"
+                            rel="noopener">LinkedIn Profile</a>
+                    </div>
+                </div>
+                <a href="https://www.paypal.com/paypalme/kangethedennis34" target="_blank" rel="noopener"
+                    class="donate-btn">
+                    <span>💝</span>
+                    <span>Support via PayPal</span>
+                </a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <a href="/">Home</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="#premier-league">Premier League</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="#la-liga">La Liga</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Project X. All rights reserved. | Developed by Denis Kiarie</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Team Selection Animation, Navigation & Button Interactions -->
+    <script>
+        // Team Selection Animation (PS5 Style)
+        function initTeamCarousel(gridId) {
+            const grid = document.getElementById(gridId);
+            const cards = grid.querySelectorAll('.team-logo-card');
+            let currentIndex = 0;
+
+            // Set initial active card
+            cards[currentIndex].classList.add('active');
+
+            // Cycle through teams every 5 seconds
+            setInterval(() => {
+                // Remove active class from current
+                cards[currentIndex].classList.remove('active');
+
+                // Move to next team
+                currentIndex = (currentIndex + 1) % cards.length;
+
+                // Add active class to new current
+                cards[currentIndex].classList.add('active');
+            }, 5000); // 5 second timer
+
+            // Allow manual selection on click
+            cards.forEach((card, index) => {
+                card.addEventListener('click', () => {
+                    cards[currentIndex].classList.remove('active');
+                    currentIndex = index;
+                    cards[currentIndex].classList.add('active');
+                });
+            });
+        }
+
+        // Initialize both carousels
+        initTeamCarousel('epl-teams-grid');
+        initTeamCarousel('laliga-teams-grid');
+
+        // Dynamic Navigation Menu based on scroll position
+        const navTeams = document.getElementById('nav-teams');
+        const navFixtures = document.getElementById('nav-fixtures');
+        const navRankings = document.getElementById('nav-rankings');
+
+        function updateNavigation() {
+            const sections = document.querySelectorAll('.league-section');
+            let currentLeague = 'EPL';
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 200 && rect.bottom >= 200) {
+                    currentLeague = section.getAttribute('data-league');
+                }
+            });
+
+            // Update navigation text
+            navTeams.textContent = `All ${currentLeague} Teams`;
+            navFixtures.textContent = `${currentLeague} Fixtures`;
+            navRankings.textContent = `${currentLeague} Rankings`;
+        }
+
+        // Update navigation on scroll
+        window.addEventListener('scroll', updateNavigation);
+        updateNavigation(); // Initial call
+
+        // Navigation link click handlers (ready for routing)
+        navTeams.addEventListener('click', (e) => {
+            e.preventDefault();
+            const league = navTeams.textContent.includes('EPL') ? 'epl' : 'laliga';
+            window.location.href = `/${league}/teams`;
+        });
+
+        navFixtures.addEventListener('click', (e) => {
+            e.preventDefault();
+            const league = navFixtures.textContent.includes('EPL') ? 'epl' : 'laliga';
+            window.location.href = `/${league}/fixtures`;
+        });
+
+        navRankings.addEventListener('click', (e) => {
+            e.preventDefault();
+            const league = navRankings.textContent.includes('EPL') ? 'epl' : 'laliga';
+            window.location.href = `/${league}/rankings`;
+        });
+
+        // EPL Buttons
+        document.getElementById('epl-teams-btn').addEventListener('click', function () {
+            window.location.href = '/epl/teams';
+        });
+
+        document.getElementById('epl-games-btn').addEventListener('click', function () {
+            window.location.href = '/epl/fixtures';
+        });
+
+        // La Liga Buttons
+        document.getElementById('laliga-teams-btn').addEventListener('click', function () {
+            window.location.href = '/laliga/teams';
+        });
+
+        document.getElementById('laliga-games-btn').addEventListener('click', function () {
+            window.location.href = '/laliga/fixtures';
+        });
+
+        // Smooth scroll for sections
+        document.querySelector('.scroll-indicator').addEventListener('click', function () {
+            document.getElementById('la-liga').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

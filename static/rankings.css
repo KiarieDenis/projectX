@@ -1,0 +1,302 @@
+/* Rankings Page Specific Styles */
+
+.rankings-page {
+    padding-top: 6rem;
+    min-height: 100vh;
+    background-color: #000000;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 4rem 2rem 3rem 2rem;
+    background: linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 0%, transparent 100%);
+}
+
+.page-title {
+    font-family: 'Clash Display', 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Standings Section */
+.standings-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1);
+}
+
+/* Standings Table */
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.standings-table thead {
+    background: rgba(168, 85, 247, 0.15);
+    border-bottom: 2px solid rgba(168, 85, 247, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.standings-table th {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: #a855f7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+}
+
+.pos-col {
+    width: 60px;
+}
+
+.team-col {
+    text-align: left !important;
+    min-width: 250px;
+}
+
+.stat-col {
+    width: 80px;
+}
+
+.pts-col {
+    width: 90px;
+    font-weight: 800;
+}
+
+/* Table Rows */
+.team-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.team-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+/* Zone Colors */
+.team-row.top-4::before {
+    background: #10b981;
+}
+
+.team-row.top-6::before {
+    background: #3b82f6;
+}
+
+.team-row.relegation::before {
+    background: #ef4444;
+}
+
+.team-row:hover {
+    background: rgba(168, 85, 247, 0.08);
+}
+
+.team-row td {
+    padding: 1.5rem 1rem;
+    color: #cccccc;
+    text-align: center;
+}
+
+/* Position Cell */
+.pos-cell {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+/* Team Name Cell */
+.team-name-cell {
+    text-align: left !important;
+}
+
+.team-info-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.table-team-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(168, 85, 247, 0.3));
+}
+
+.team-name-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #ffffff;
+}
+
+/* Stat Cells */
+.stat-cell {
+    font-size: 0.95rem;
+    color: #999999;
+}
+
+.won-cell {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.drawn-cell {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.lost-cell {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.gd-cell {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.gd-cell.positive {
+    color: #10b981;
+}
+
+.gd-cell.negative {
+    color: #ef4444;
+}
+
+/* Points Cell */
+.pts-cell {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #a855f7;
+    background: rgba(168, 85, 247, 0.1);
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.top-4-color {
+    background: #10b981;
+}
+
+.top-6-color {
+    background: #3b82f6;
+}
+
+.relegation-color {
+    background: #ef4444;
+}
+
+.legend-text {
+    color: #888888;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .standings-table {
+        min-width: 900px;
+    }
+
+    .page-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .rankings-page {
+        padding-top: 5rem;
+    }
+
+    .page-header {
+        padding: 2rem 1rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .standings-section {
+        padding: 2rem 1rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 1rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .table-team-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .team-name-text {
+        font-size: 0.9rem;
+    }
+
+    .legend {
+        gap: 1.5rem;
+    }
+
+    .legend-text {
+        font-size: 0.8rem;
+    }
+}

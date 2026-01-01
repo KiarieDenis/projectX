@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ league_name }} - League Table | Project X</title>
+    <meta name="description" content="{{ league_name }} standings and rankings for the 2025-2026 season">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='rankings.css') }}">
+</head>
+
+<body>
+
+    <!-- Site Header with Navigation -->
+    <header class="site-header">
+        <a href="/" class="site-logo" style="text-decoration: none;">Project X</a>
+        <nav class="nav-menu">
+            <a href="/{{ league_code }}/teams" class="nav-link">All {{ league_name }} Teams</a>
+            <a href="/{{ league_code }}/fixtures" class="nav-link">{{ league_name }} Fixtures</a>
+            <a href="/{{ league_code }}/rankings" class="nav-link active">{{ league_name }} Rankings</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="rankings-page">
+
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1 class="page-title">{{ league_name }} Table</h1>
+            <p class="page-subtitle">League Standings - Season 2025/2026</p>
+        </section>
+
+        <!-- League Table -->
+        <section class="standings-section">
+            <div class="table-container">
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th class="pos-col">Pos</th>
+                            <th class="team-col">Team</th>
+                            <th class="stat-col">Played</th>
+                            <th class="stat-col">Won</th>
+                            <th class="stat-col">Drawn</th>
+                            <th class="stat-col">Lost</th>
+                            <th class="stat-col">GF</th>
+                            <th class="stat-col">GA</th>
+                            <th class="stat-col">GD</th>
+                            <th class="pts-col">Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in standings %}
+                        <tr
+                            class="team-row {% if loop.index <= 4 %}top-4{% elif loop.index <= 6 %}top-6{% elif loop.index >= (standings|length - 2) %}relegation{% endif %}">
+                            <td class="pos-cell">{{ team.position }}</td>
+                            <td class="team-name-cell">
+                                <div class="team-info-wrapper">
+                                    <img src="{{ url_for('static', filename=team.logo) }}" alt="{{ team.team }}"
+                                        class="table-team-logo">
+                                    <span class="team-name-text">{{ team.team }}</span>
+                                </div>
+                            </td>
+                            <td class="stat-cell">{{ team.played }}</td>
+                            <td class="stat-cell won-cell">{{ team.won }}</td>
+                            <td class="stat-cell drawn-cell">{{ team.drawn }}</td>
+                            <td class="stat-cell lost-cell">{{ team.lost }}</td>
+                            <td class="stat-cell">{{ team.goals_for }}</td>
+                            <td class="stat-cell">{{ team.goals_against }}</td>
+                            <td
+                                class="stat-cell gd-cell {% if team.goal_difference > 0 %}positive{% elif team.goal_difference < 0 %}negative{% endif %}">
+                                {% if team.goal_difference > 0 %}+{% endif %}{{ team.goal_difference }}
+                            </td>
+                            <td class="pts-cell">{{ team.points }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color top-4-color"></span>
+                    <span class="legend-text">Champions League</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color top-6-color"></span>
+                    <span class="legend-text">Europa League</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color relegation-color"></span>
+                    <span class="legend-text">Relegation Zone</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <a href="tel:+254790229980">+254 790 229 980</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <a href="mailto:kangethedennis34@gmail.com">kangethedennis34@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <a href="https://www.linkedin.com/in/denis-kiarie-6608592b3" target="_blank"
+                            rel="noopener">LinkedIn Profile</a>
+                    </div>
+                </div>
+                <a href="https://www.paypal.com/paypalme/kangethedennis34" target="_blank" rel="noopener"
+                    class="donate-btn">
+                    <span>💝</span>
+                    <span>Support via PayPal</span>
+                </a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <a href="/">Home</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="/epl/teams">Premier League</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="/laliga/teams">La Liga</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Project X. All rights reserved. | Developed by Denis Kiarie</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

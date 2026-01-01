@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ league_name }} - Teams & Fixtures | Project X</title>
+    <meta name="description" content="{{ league_name }} teams and fixtures for the 2025-2026 season">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='teams.css') }}">
+</head>
+
+<body>
+
+    <!-- Site Header with Navigation -->
+    <header class="site-header">
+        <a href="/" class="site-logo" style="text-decoration: none;">Project X</a>
+        <nav class="nav-menu">
+            <a href="/{{ league_code }}/teams" class="nav-link active">All {{ league_name }} Teams</a>
+            <a href="/{{ league_code }}/fixtures" class="nav-link">{{ league_name }} Fixtures</a>
+            <a href="/{{ league_code }}/rankings" class="nav-link">{{ league_name }} Rankings</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="teams-page">
+
+        <!-- Page Title -->
+        <section class="page-header">
+            <h1 class="page-title">{{ league_name }}</h1>
+            <p class="page-subtitle">Teams & Fixtures - Season 2025/2026</p>
+        </section>
+
+        <!-- Teams Grid Section -->
+        <section class="all-teams-section">
+            <h2 class="section-title">All Teams</h2>
+
+            <div class="teams-container">
+                <!-- Left Column -->
+                <div class="teams-column">
+                    {% for team in teams[:10] %}
+                    <div class="team-card">
+                        <div class="team-logo-wrapper">
+                            <img src="{{ url_for('static', filename=team.logo) }}" alt="{{ team.name }}"
+                                class="team-card-logo">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">{{ team.name }}</h3>
+                            <span class="team-league">{{ team.league }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Right Column -->
+                <div class="teams-column">
+                    {% for team in teams[10:20] %}
+                    <div class="team-card">
+                        <div class="team-logo-wrapper">
+                            <img src="{{ url_for('static', filename=team.logo) }}" alt="{{ team.name }}"
+                                class="team-card-logo">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">{{ team.name }}</h3>
+                            <span class="team-league">{{ team.league }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Fixtures Section -->
+        <section class="fixtures-section">
+            <h2 class="section-title">Fixtures & Results</h2>
+
+            <div class="fixtures-container">
+                <table class="fixtures-table">
+                    <thead>
+                        <tr>
+                            <th>Week</th>
+                            <th>Day</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Home</th>
+                            <th>Score</th>
+                            <th>Away</th>
+                            <th>Venue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for match in fixtures %}
+                        <tr class="fixture-row">
+                            <td class="week-cell">{{ match.Week }}</td>
+                            <td class="day-cell">{{ match.Day }}</td>
+                            <td class="date-cell">{{ match.Date }}</td>
+                            <td class="time-cell">{{ match.Time }}</td>
+                            <td class="team-cell home-team">
+                                <img src="{{ url_for('static', filename='teams_logos/' + match.Home + '.png') }}"
+                                    alt="{{ match.Home }}" class="fixture-team-logo">
+                                <span>{{ match.Home }}</span>
+                            </td>
+                            <td class="score-cell">{{ match.Score if match.Score else 'vs' }}</td>
+                            <td class="team-cell away-team">
+                                <img src="{{ url_for('static', filename='teams_logos/' + match.Away + '.png') }}"
+                                    alt="{{ match.Away }}" class="fixture-team-logo">
+                                <span>{{ match.Away }}</span>
+                            </td>
+                            <td class="venue-cell">{{ match.Venue }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <a href="tel:+254790229980">+254 790 229 980</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <a href="mailto:kangethedennis34@gmail.com">kangethedennis34@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <a href="https://www.linkedin.com/in/denis-kiarie-6608592b3" target="_blank"
+                            rel="noopener">LinkedIn Profile</a>
+                    </div>
+                </div>
+                <a href="https://www.paypal.com/paypalme/kangethedennis34" target="_blank" rel="noopener"
+                    class="donate-btn">
+                    <span>💝</span>
+                    <span>Support via PayPal</span>
+                </a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <a href="/">Home</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="/epl/teams">Premier League</a>
+                    </div>
+                    <div class="contact-item">
+                        <a href="/laliga/teams">La Liga</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Project X. All rights reserved. | Developed by Denis Kiarie</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
